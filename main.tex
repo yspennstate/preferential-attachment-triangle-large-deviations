@@ -1,0 +1,420 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\KL}{D}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title[Restricted large deviations and extremal structure for PA triangles]{Exact restricted large deviations and extremal structure\\for preferential-attachment triangle counts}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel}
+\email{yspennstate@gmail.com}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For sequential affine preferential attachment with $m \ge 2$ edges per arrival and offset $\delta > -m$, we prove an exact large-deviation principle for the triangle count $T_{N+2}$ conditioned on hub confinement $\cH_N$ (all new edges hitting the two seed vertices). At linear scale $T_{N+2}/N$ and speed $N$, the good rate function $J_m$ is independent of $\delta$ and vanishes on $[0, m^2(m-1)/4]$ because a surviving $\Beta(m+\delta, m+\delta)$ urn environment fixes the limiting seed share at subexponential cost. For $m = 2$, we compute $J_2$, its minimizing types, and the polynomial decay of $\PP(T_{N+2} = 0 \mid \cH_N)$ in closed form. Unrestricted, we establish the sharp maximum $T_{N+2} \le m\lfloor m^2/4\rfloor N$, exact probability and stability for $m = 2$, and bounded-degree histories obstructing contraction from empirical degree trajectories alone.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Start at time $n = 2$ with two seed vertices $1$ and $2$ joined by $m \ge 2$ parallel edges. At each arrival $t = 3, \dots, n$, vertex $t$ adds $m$ edges sequentially to older vertices in $\{1, \dots, t-1\}$; an existing vertex $i < t$ is chosen with probability proportional to its current degree plus the fixed affine offset $\delta > -m$, with degrees updated after each single edge attachment and vertex $t$ ineligible during its own arrival. Before the $r$-th edge of arrival $t$ ($0 \le r \le m-1$), the total eligible weight is
+\begin{equation}\label{eq:denom}
+D_t + r, \qquad D_t = 2m(t - 2) + \delta(t - 1).
+\end{equation}
+Because every eligible vertex has degree at least $m$ and $a := m + \delta > 0$, every admissible attachment history carries strictly positive probability. Writing $M_{ij}$ for the multiplicity of edges between $i$ and $j$, we count unordered triangles with multiplicity:
+\begin{equation}\label{eq:triangle}
+T_n = \sum_{1 \le i < j < k \le n} M_{ij} M_{ik} M_{jk}.
+\end{equation}
+
+Subgraph expectations and conditional concentration in preferential-attachment graphs were analyzed by Garavaglia and Stegehuis~\cite{GS19}. For the exact sequential model above, Dey and Terlov~\cite[Theorems~1.1 and~1.3]{DT26} determined the expected triangle orders
+\begin{equation}\label{eq:knownscale}
+\EE T_n \asymp
+\begin{cases}
+\log n, & \delta > 0, \\
+(\log n)^3, & \delta = 0, \\
+n^{|\delta|/(2m+\delta)} \log n, & -m < \delta < 0,
+\end{cases}
+\end{equation}
+together with Gaussian limits for $\delta > 0$ and non-Gaussian limits for $\delta \le 0$. Open Question~8.7 of~\cite{DT26} asks for a large-deviation principle (LDP) for $T_n$ and for the structural transitions of conditioned graphs. Meanwhile, Choi and Sethuraman~\cite{CS13} proved sample-path LDPs for empirical degree profiles in preferential-attachment models, raising the question of whether a triangle LDP can be contracted directly from empirical degree trajectories.
+
+The full unrestricted triangle LDP around the sublinear scales~\eqref{eq:knownscale} remains open. In this paper, using the notation gathered in Table~\ref{tab:symbols}, we establish three exact structural and large-deviation results that illuminate the extreme linear regime and isolate two obstructions facing a full theory:
+\begin{enumerate}
+\item \emph{Sharp deterministic support, unrestricted maximum, and stability} (Section~\ref{sec:support}): every admissible history satisfies $0 \le T_{N+2} \le C_m N$ with $C_m = m\lfloor m^2/4\rfloor$ ($N = n - 2$). For $m = 2$, $T_{N+2} = 2N$ holds if and only if every arrival attaches once to each seed, yielding a closed-form Gamma expression for $p_N = \PP(T_{N+2} = 2N)$ and a deterministic stability bound confining almost all attachments to at most $d + 2$ vertices whenever $2N - T_{N+2} = d$.
+\item \emph{Exact restricted LDP and explicit $m = 2$ phase diagram} (Sections~\ref{sec:ldp}--\ref{sec:m2}): conditioning on the hub-confinement event $\cH_N$ that all endpoints fall in $\{1, 2\}$ couples the graph exactly to a P\'olya urn with latent limit $P \sim \Beta(a, a)$. We prove a full speed-$N$ LDP for $T_{N+2}/N$ under $\PP_N^H = \PP(\cdot \mid \cH_N)$ with $\delta$-independent good rate $J_m$ vanishing on $[0, m^2(m-1)/4]$, and we compute $J_2$, its unique minimizing types, and the exact polynomial rate of $\PP_N^H(T_{N+2} = 0)$.
+\item \emph{Bounded-degree obstruction to degree-only contraction} (Section~\ref{sec:obstruction}): for $m = 2$, two explicit histories of maximum degree $4$ have empirical degree paths converging uniformly to the same constant profile while their linear triangle densities converge to $0$ and $1$, showing that empirical degree trajectories alone do not determine triangle density.
+\end{enumerate}
+
+Intuitively, the zero-rate plateau of $J_m$ reflects a frozen early random environment: once the P\'olya urn on the two seed vertices selects an atypical limiting proportion $P \in [0, 1]$ (which costs only polynomial probability in $N$), conditionally independent $\Bin(m, P)$ arrivals concentrate linearly around $m^2(m-1)P(1-P)$ at no exponential penalty. Exceeding $m^2(m-1)/4$ requires tilting the arrival counts away from any binomial law, incurring strictly positive Kullback--Leibler cost.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Principal notation used throughout the paper.}
+\label{tab:symbols}
+\begin{tabular}{@{}p{.19\textwidth}p{.74\textwidth}@{}}
+\toprule
+Symbol & Meaning \\ \midrule
+$m, \delta, a$ & Edges per arrival ($m \ge 2$), offset ($\delta > -m$), and initial seed weight $a = m + \delta > 0$. \\
+$n, N$ & Total vertex count $n \ge 2$ and number of arrivals $N = n - 2$. \\
+$M_{ij}, T_n$ & Multiplicity of edge $\{i,j\}$ and unordered multiplicity triangle count~\eqref{eq:triangle}. \\
+$D_t, C_m$ & Eligible old-vertex weight~\eqref{eq:denom} before arrival $t$, and one-arrival maximum $C_m = m\lfloor m^2/4\rfloor$. \\
+$\cH_N, \PP_N^H$ & Confinement event that all arrival endpoints lie in $\{1,2\}$, and law conditioned on $\cH_N$. \\
+$X_k, Y_k, P$ & Edges to seed $1$ at arrival $k$, triangle increment $Y_k = m X_k(m - X_k)$, and $\Beta(a,a)$ limit $P$. \\
+$q, \mu(q), f_m(q)$ & Empirical type on $\{0,\dots,m\}$, mean $\sum_j j q_j$, and triangle density $\sum_j m j(m-j) q_j$. \\
+$h, H, K_m, J_m$ & Binary and finite-alphabet entropies (natural log), type rate~\eqref{eq:K}, and triangle rate~\eqref{eq:J}. \\
+$c_{m,\delta}, d$ & Confinement cost $m\log((2m+\delta)/m)$, and (for $m=2$) deficit $d = 2N - T_{N+2}$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sharp deterministic support, unrestricted maximum, and stability}\label{sec:support}
+
+When a new vertex attaches with multiplicities $b_i$ to older vertices $i$ ($\sum_i b_i = m$), every newly created triangle contains the newcomer, so the triangle increment is
+\begin{equation}\label{eq:increment}
+\Delta T = \sum_{i < j} b_i b_j M_{ij}.
+\end{equation}
+
+\begin{lemma}[Prefix-maximum inequality]\label{lem:prefix}
+For any finite nonnegative sequence $(b_i)$ with sum $s = \sum_i b_i$ and maximum $A = \max_i b_i$,
+\[
+\sum_{j \ge 2} b_j \max_{i < j} b_i \le A(s - A).
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on the length of the sequence; lengths $0$ and $1$ are trivial. Pick an index attaining the maximum $A$. Let $S$ and $B$ be the sum and maximum of the prefix before that index (with $B = 0$ if empty), and let $R$ be the sum of the suffix after it, so $S + A + R = s$. By the induction hypothesis, the prefix contributes at most $B(S - B)$, the maximum index contributes $A B$, and every suffix index contributes at most $A b_j$, totaling at most $A R$. Since $0 \le B \le A$ and $S \ge B$,
+\[
+B(S - B) + A B + A R \le A(S - B) + A B + A R = A(S + R) = A(s - A). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Sharp deterministic support]\label{thm:support}
+Every admissible history satisfies
+\[
+0 \le \Delta T \le C_m := m \lfloor m^2 / 4 \rfloor, \qquad 0 \le T_{N+2} \le C_m N.
+\]
+Both endpoints $0$ and $C_m N$ are attained for every $N \ge 0$ with strictly positive probability.
+\end{theorem}
+
+\begin{proof}
+For every old vertex $j \ge 2$, we have $\sum_{i < j} M_{ij} = m$: for $j = 2$ this is the seed multiplicity $M_{12} = m$, and for $j \ge 3$ these are precisely the $m$ birth edges of vertex $j$. By~\eqref{eq:increment} and Lemma~\ref{lem:prefix},
+\[
+\Delta T = \sum_{j \ge 2} b_j \sum_{i < j} b_i M_{ij}
+\le m \sum_{j \ge 2} b_j \max_{i < j} b_i
+\le m A(m - A) \le m \lfloor m^2 / 4 \rfloor,
+\]
+since $A = \max_i b_i$ is an integer in $\{0, \dots, m\}$. Attaching every arrival with $\lfloor m/2 \rfloor$ edges to seed $1$ and $\lceil m/2 \rceil$ edges to seed $2$ achieves $\Delta T = C_m$ at every step, whereas attaching every arrival solely to seed $1$ achieves $T_{N+2} = 0$.
+\end{proof}
+
+\begin{theorem}[Exact unrestricted maximum for $m = 2$]\label{thm:maximum}
+Let $m = 2$, $a = 2 + \delta > 0$, and $N \ge 0$. Then $T_{N+2} = 2N$ if and only if every arriving vertex attaches once to vertex $1$ and once to vertex $2$. Consequently the conditioned multigraph is unique, and its probability is
+\begin{align}
+p_N &= \prod_{k=0}^{N-1} \frac{2(a + k)^2}{((4 + \delta)k + 2a)((4 + \delta)k + 2a + 1)} \label{eq:maxproduct} \\
+    &= \left(\frac{2}{(4 + \delta)^2}\right)^N
+       \frac{\Gamma(N + a)^2\, \Gamma(b)\, \Gamma(c)}{\Gamma(a)^2\, \Gamma(N + b)\, \Gamma(N + c)}, \label{eq:maxgamma}
+\end{align}
+where $b = 2a/(4 + \delta)$ and $c = (2a + 1)/(4 + \delta)$. In particular,
+\begin{equation}\label{eq:maxasym}
+p_N \sim \frac{\Gamma(b)\,\Gamma(c)}{\Gamma(a)^2}\, N^{2a - b - c} \left(\frac{2}{(4 + \delta)^2}\right)^N
+\qquad (N \to \infty),
+\end{equation}
+with exact exponential rate $\log((4 + \delta)^2 / 2)$ per arrival.
+\end{theorem}
+
+\begin{proof}
+For $m = 2$, a nonzero increment requires two distinct old targets $i < j$ and equals $M_{ij} \le 2$. Reaching $\Delta T = 2$ requires using an existing doubled edge and adds two single edges, creating no new doubled edge. By induction, $T_{N+2} = 2N$ forces $\Delta T = 2$ at every arrival, so $\{1, 2\}$ remains the sole doubled edge throughout and every arrival connects once to $1$ and once to $2$. Conversely, this history achieves $T_{N+2} = 2N$. After $k$ such arrivals, both seed weights equal $a + k$ and the total eligible weight is $2a + (4 + \delta)k$; summing the two attachment orders $(1, 2)$ and $(2, 1)$ gives~\eqref{eq:maxproduct}. Factoring $4 + \delta$ from each denominator yields~\eqref{eq:maxgamma}, and Stirling's ratio $\Gamma(N + \alpha)/\Gamma(N + \beta) \sim N^{\alpha - \beta}$ gives~\eqref{eq:maxasym}.
+\end{proof}
+
+\begin{theorem}[Deterministic stability for $m = 2$]\label{thm:stability}
+Set $m = 2$ and $d = 2N - T_{N+2}$. If $z$ arrivals attach twice to a single old vertex, then $z \le \lfloor d/2 \rfloor$, the final multigraph contains exactly $z + 1$ doubled edges, and all except at most $d$ arrivals attach once to each endpoint of one of those $z + 1$ doubled edges. In particular, all such maximal-increment attachments target a subset of at most $2z + 2 \le d + 2$ vertices.
+\end{theorem}
+
+\begin{proof}
+Let $A_0, A_1, A_2$ count arrivals with triangle increment $0, 1, 2$, respectively, so $d = 2 A_0 + A_1$. Every doubled birth has increment $0$, giving $z \le A_0 \le \lfloor d/2 \rfloor$. Because old vertex pairs never receive further edges, only doubled births create new doubled edges beyond the seed edge $\{1, 2\}$, so the final count of doubled edges is $z + 1$. Every arrival with increment $2$ must attach to the endpoints of one of these $z + 1$ doubled edges (at most $2z + 2$ vertices in total), leaving at most $A_0 + A_1 \le d$ exceptional arrivals.
+\end{proof}
+
+\begin{remark}
+When $d = O(1)$, Theorem~\ref{thm:stability} forces almost all attachments onto finitely many hub endpoints, and when $d = o(N)$ onto a sublinear target set. It does not determine the typical conditioned graph near the maximum, since even a single doubled birth can create an alternative doubled edge supporting many later maximal increments.
+\end{remark}
+
+\section{An exact restricted LDP for all \texorpdfstring{$m$ and $\delta$}{m and delta}}\label{sec:ldp}
+
+Let $\cH_N$ be the hub-confinement event that every edge endpoint across arrivals $3, \dots, N + 2$ lies in $\{1, 2\}$, and write $\PP_N^H = \PP(\,\cdot \mid \cH_N)$. Denote the rising factorial by $x^{\overline{r}} = x(x + 1)\cdots(x + r - 1)$.
+
+\begin{theorem}[Confinement and the Beta environment]\label{thm:urn}
+With $a = m + \delta > 0$,
+\begin{equation}\label{eq:confine}
+\PP(\cH_N) = \prod_{k=0}^{N-1} \frac{(2a + m k)^{\overline{m}}}{(2a + (2m + \delta)k)^{\overline{m}}}, \qquad
+-\frac{1}{N}\log \PP(\cH_N) \longrightarrow c_{m,\delta} := m \log\!\left(\frac{2m + \delta}{m}\right).
+\end{equation}
+Under $\PP_N^H$, the counts $X_1, \dots, X_N$ of edges from each arrival to seed $1$ have the exact mixture law obtained by sampling $P \sim \Beta(a, a)$ and then sampling $X_1, \dots, X_N$ conditionally independently as $\Bin(m, P)$. Moreover,
+\begin{equation}\label{eq:restrictedT}
+T_{N+2} = \sum_{k=1}^N Y_k, \qquad Y_k = m X_k (m - X_k),
+\end{equation}
+and in this coupling,
+\begin{equation}\label{eq:randomlimit}
+\frac{T_{N+2}}{N} \longrightarrow m^2 (m - 1) P (1 - P) \qquad \text{almost surely}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+After $k$ confined arrivals, the combined weight of seeds $1$ and $2$ is $2a + m k$ regardless of how earlier hits split between them, while the total eligible weight is $2a + (2m + \delta)k$. During arrival $k + 3$, each edge confined to $\{1, 2\}$ increments both totals by $1$, giving the product in~\eqref{eq:confine}. The negative logarithm of the $k$-th factor converges to $m\log((2m + \delta)/m)$, so Ces\`aro averaging establishes the limit.
+
+Dividing the probability of any specific confined ordered endpoint sequence with $s$ hits to seed $1$ (out of $m N$ draws) by~\eqref{eq:confine} cancels every denominator except the rising seed totals, leaving
+\[
+\frac{a^{\overline{s}}\, a^{\overline{mN - s}}}{(2a)^{\overline{mN}}}
+= \frac{B(a + s,\, a + mN - s)}{B(a, a)}
+= \int_0^1 p^s (1 - p)^{mN - s} \frac{p^{a-1}(1 - p)^{a-1}}{B(a, a)}\, dp.
+\]
+Grouping the $m N$ conditionally i.i.d.\ $\operatorname{Bernoulli}(P)$ draws into $N$ blocks of size $m$ yields conditionally i.i.d.\ $\Bin(m, P)$ counts $X_k$. Because no edges join arriving vertices to one another, only the seed edge (of multiplicity $m$) closes triangles, giving~\eqref{eq:restrictedT}. Finally, $\EE[X_k(m - X_k) \mid P] = m(m - 1)P(1 - P)$, so the conditional strong law of large numbers yields~\eqref{eq:randomlimit}.
+\end{proof}
+
+For a probability vector $q = (q_0, \dots, q_m)$ in the simplex $\cS_m$, set
+\begin{align}
+\mu(q) &= \sum_{j=0}^m j q_j, \qquad f_m(q) = \sum_{j=0}^m m j(m - j) q_j, \nonumber \\
+h(u) &= -u\log u - (1 - u)\log(1 - u), \qquad H(q) = -\sum_{j=0}^m q_j \log q_j, \nonumber \\
+K_m(q) &= m h(\mu(q)/m) - H(q) - \sum_{j=0}^m q_j \log \binom{m}{j}, \label{eq:K} \\
+J_m(x) &= \min_{q \in \cS_m :\, f_m(q) = x} K_m(q), \label{eq:J}
+\end{align}
+with $0 \log 0 = 0$ and $\min \varnothing = +\infty$.
+
+\begin{theorem}[Restricted LDP]\label{thm:ldp}
+Under $\PP_N^H$, the normalized triangle count $T_{N+2}/N$ satisfies an LDP of speed $N$ with good rate function $J_m$: for every open $G \subset \mathbb{R}$ and closed $F \subset \mathbb{R}$,
+\begin{align*}
+\liminf_{N \to \infty} \frac{1}{N} \log \PP_N^H(T_{N+2}/N \in G) &\ge -\inf_G J_m, \\
+\limsup_{N \to \infty} \frac{1}{N} \log \PP_N^H(T_{N+2}/N \in F) &\le -\inf_F J_m.
+\end{align*}
+The rate $J_m$ is finite precisely on $[0, C_m]$, is independent of $\delta$, and has zero set
+\begin{equation}\label{eq:zeros}
+\{x \in \mathbb{R} : J_m(x) = 0\} = \bigl[0,\, m^2(m - 1)/4\bigr].
+\end{equation}
+Under the unconditioned law $\PP$, the subprobabilities $\PP(\cH_N,\, T_{N+2}/N \in \cdot)$ obey the same LDP bounds with shifted rate $c_{m,\delta} + J_m$.
+\end{theorem}
+
+\begin{proof}
+Let $n_j$ count arrivals with $X_k = j$ ($\sum_j n_j = N$), put $q_j = n_j/N$, and set $s = \sum_j j n_j = N \mu(q)$. The exact probability of empirical type $q$ under $\PP_N^H$ is
+\begin{equation}\label{eq:type}
+\PP_N^H(q) = \frac{N!}{\prod_{j=0}^m n_j!} \left(\prod_{j=0}^m \binom{m}{j}^{n_j}\right) \frac{B(a + s,\, a + mN - s)}{B(a, a)}.
+\end{equation}
+We claim that uniformly over all integer types $q$ (including boundary types $s \in \{0, mN\}$),
+\begin{equation}\label{eq:uniform}
+\log \PP_N^H(q) = -N K_m(q) + O_{m,a}(\log(N + 1)).
+\end{equation}
+Indeed, standard multinomial entropy bounds give $\log(N!/\prod_j n_j!) = N H(q) + O_m(\log(N+1))$. For fixed $a > 0$, the ratio $\Gamma(k + a)/\Gamma(k + 1)$ is bounded above and below by positive constants times $(k + 1)^{a - 1}$ for all integers $k \ge 0$; applying this to $s$, $mN - s$, and $mN$ compares $B(a + s, a + mN - s)$ with $B(1 + s, 1 + mN - s) = [(mN + 1)\binom{mN}{s}]^{-1}$ up to a multiplicative polynomial factor in $N + 1$, even when $s = 0$ or $s = mN$. Binary entropy bounds then give $\log B(a + s, a + mN - s) = -m N h(s/(mN)) + O_{m,a}(\log(N + 1))$, establishing~\eqref{eq:uniform}.
+
+Because there are at most $(N + 1)^{m+1}$ integer types and $K_m$ is continuous on the compact simplex $\cS_m$, summing~\eqref{eq:uniform} over types in a closed set proves the type-level LDP upper bound, while approximating any point of an open set by integer types proves the lower bound. Contraction along the continuous linear map $f_m$ yields the LDP for $T_{N+2}/N$ with good rate $J_m$.
+
+For $p = \mu(q)/m \in (0, 1)$, expanding the relative entropy gives
+\begin{equation}\label{eq:relative}
+K_m(q) = \KL\bigl(q \Vert \Bin(m, p)\bigr) = \min_{u \in [0, 1]} \KL\bigl(q \Vert \Bin(m, u)\bigr),
+\end{equation}
+which extends continuously to $p \in \{0, 1\}$. Hence $K_m(q) \ge 0$, with equality if and only if $q = \Bin(m, p)$ for some $p \in [0, 1]$. For such binomial types, $f_m(q) = m^2(m - 1)p(1 - p)$ sweeps out $[0, m^2(m-1)/4]$, proving~\eqref{eq:zeros}. The convex hull of $\{m j(m - j) : 0 \le j \le m\}$ is $[0, C_m]$, and multiplying by~\eqref{eq:confine} yields the subprobability bounds.
+\end{proof}
+
+\begin{corollary}[Unrestricted lower bound]\label{cor:lower}
+For every open set $G \subset \mathbb{R}$,
+\[
+\liminf_{N \to \infty} \frac{1}{N} \log \PP(T_{N+2}/N \in G) \ge -c_{m,\delta} - \inf_{x \in G} J_m(x).
+\]
+\end{corollary}
+
+\begin{proof}
+Immediate from $\{T_{N+2}/N \in G\} \supseteq \cH_N \cap \{T_{N+2}/N \in G\}$ and Theorem~\ref{thm:ldp}.
+\end{proof}
+
+\section{Explicit restricted phase diagram for \texorpdfstring{$m = 2$}{m = 2}}\label{sec:m2}
+
+\begin{theorem}[Closed-form rate, minimizers, and zero-triangle decay]\label{thm:explicit}
+For $m = 2$,
+\begin{equation}\label{eq:J2}
+J_2(x) =
+\begin{cases}
+0, & 0 \le x \le 1, \\
+\displaystyle \frac{x}{2}\log x + \left(1 - \frac{x}{2}\right)\log(2 - x), & 1 < x \le 2, \\
++\infty, & \text{otherwise},
+\end{cases}
+\end{equation}
+with $J_2(2) = \log 2$ by continuity. For $0 < x < 1$, the minimizing types in~\eqref{eq:J} are precisely the two binomial laws $q = \Bin(2, p_\pm)$ with $p_\pm = (1 \pm \sqrt{1 - x})/2$. For $1 < x \le 2$, the unique minimizing type and latent seed share are
+\begin{equation}\label{eq:optimizer}
+q = \left(\frac{1 - x/2}{2},\; \frac{x}{2},\; \frac{1 - x/2}{2}\right), \qquad p = \frac{1}{2}.
+\end{equation}
+Moreover, the restricted zero-triangle probability decays polynomially:
+\begin{equation}\label{eq:zero}
+\PP_N^H(T_{N+2} = 0) \sim 2^{1 - a} \frac{\Gamma(2a)}{\Gamma(a)}\, N^{-a}, \qquad a = 2 + \delta.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $r = q_1 = x/2 \in [0, 1]$ for the fraction of arrivals split between seeds $1$ and $2$, and $u = 2p(1 - p) \in [0, 1/2]$ for the split probability under $\Bin(2, p)$. By the relative-entropy chain rule,
+\[
+\KL\bigl(q \Vert \Bin(2, p)\bigr)
+= \KL(r \Vert u) + (1 - r)\,\KL\!\left(\frac{(q_0, q_2)}{1 - r} \,\middle\Vert\, \frac{((1 - p)^2, p^2)}{1 - u}\right).
+\]
+Choosing $(q_0, q_2) = \frac{1 - r}{1 - u}((1 - p)^2, p^2)$ makes the second term vanish, so $J_2(2r) = \min_{0 \le u \le 1/2} \KL(r \Vert u)$. For $r \le 1/2$, the minimum is $0$ at $u = r$, yielding $p_\pm = (1 \pm \sqrt{1 - 2r})/2$. For $r > 1/2$, $\frac{d}{du}\KL(r \Vert u) = (u - r)/(u(1 - u)) < 0$ on $(0, 1/2]$, so the unique minimizer is $u = 1/2$ ($p = 1/2$), yielding~\eqref{eq:optimizer} and~\eqref{eq:J2}.
+
+Notice that $c_{2,\delta} + J_2(2) = 2\log((4 + \delta)/2) + \log 2 = \log((4 + \delta)^2/2)$, matching the exact unrestricted exponential rate of Theorem~\ref{thm:maximum}.
+
+For~\eqref{eq:zero}, $T_{N+2} = 0$ inside $\cH_N$ means no arrival splits between the seeds, so
+\[
+\PP_N^H(T_{N+2} = 0) = \frac{1}{B(a, a)} \int_0^1 \bigl[1 - 2p(1 - p)\bigr]^N p^{a-1}(1 - p)^{a-1}\, dp.
+\]
+Fix $\varepsilon \in (0, 1/2)$. On $[\varepsilon, 1 - \varepsilon]$, the bracket is bounded above by $1 - 2\varepsilon(1 - \varepsilon) < 1$, contributing an exponentially small amount. On $[0, \varepsilon]$, substituting $p = v/N$ gives $[1 - 2p(1 - p)]^N \le e^{-2(1 - \varepsilon)v}$ with $(1 - v/N)^{a-1}$ uniformly bounded, so dominated convergence yields
+\[
+\frac{1}{B(a, a)} \int_0^\varepsilon \bigl[1 - 2p(1 - p)\bigr]^N p^{a-1}(1 - p)^{a-1}\, dp
+\sim \frac{N^{-a}}{B(a, a)} \int_0^\infty e^{-2v} v^{a-1}\, dv
+= \frac{\Gamma(a)}{2^a B(a, a)}\, N^{-a}.
+\]
+By symmetry, $[1 - \varepsilon, 1]$ contributes an identical leading term; doubling and using $B(a, a) = \Gamma(a)^2/\Gamma(2a)$ proves~\eqref{eq:zero}.
+\end{proof}
+
+Inside $\cH_N$, conditioning on $|T_{N+2}/N - x| < \varepsilon$ (sending $N \to \infty$ first, then $\varepsilon \downarrow 0$) concentrates the empirical type onto the minimizers of Theorem~\ref{thm:explicit}, because any compact set of types bounded away from those minimizers has a strictly larger rate by compactness of $\cS_2$ and continuity of $K_2$. Furthermore, given an empirical type $q$, the posterior environment is $P \mid q \sim \Beta(a + N\mu(q),\, a + 2N - N\mu(q))$, whose variance is at most $[4(2a + 2N + 1)]^{-1}$ and whose mean converges uniformly to $\mu(q)/2$; thus the latent seed share concentrates onto $\{p_+, p_-\}$ for $0 < x < 1$ (with equal mass $1/2$ by symmetry) and onto $p = 1/2$ for $1 < x \le 2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/restricted_ldp.pdf}
+\caption{Restricted large deviations for $m = 2$. Left: exact finite-$N$ negative log-probabilities under $\PP_N^H$ approaching $J_2(x)$ with zero plateau $[0, 1]$. Right: seeded conditional samples at $a = 2$ compared with the analytic limiting density $\frac{3}{4} x / \sqrt{1 - x}$ of $4P(1 - P)$ for $P \sim \Beta(2, 2)$.}
+\label{fig:rate}
+\end{figure}
+
+\section{A bounded-degree obstruction to degree-only contraction}\label{sec:obstruction}
+
+Let $\nu_k$ denote the empirical degree distribution at graph size $k$, and let $\rho_n(t) = n^{-1}\sum_{v \le \lfloor nt \rfloor} \delta_{\deg_n(v)}$ be the degree-count path on $[0, 1]$ (set to $0$ when $\lfloor nt \rfloor < 2$).
+
+\begin{proposition}[Identical limiting degree trajectories with distinct triangle densities]\label{prop:obstruction}
+For $m = 2$, there exist two admissible deterministic infinite histories $A$ and $B$, both having maximum degree $4$, such that for every $k \ge 3$,
+\[
+T_k^A = 0, \qquad T_k^B = k - 1, \qquad \TV(\nu_k^A, \nu_k^B) = \frac{2}{k}.
+\]
+For every $\varepsilon > 0$, the empirical degree profiles at sizes $k = \lfloor nt \rfloor$, $t \in [\varepsilon, 1]$, converge uniformly in total variation to the point mass $\delta_4$, and both degree-count paths $\rho_n^A(t), \rho_n^B(t)$ converge uniformly in $\ell^1$ on $[0, 1]$ to $t\delta_4$. Nevertheless, $T_n^A/n \to 0$ whereas $T_n^B/n \to 1$.
+\end{proposition}
+
+\begin{proof}
+In history $A$, each new vertex $k \ge 3$ attaches twice to its immediate predecessor $k - 1$. The resulting graph is a doubled path, which is triangle-free ($T_k^A = 0$) and has $k - 2$ internal vertices of degree $4$ and two endpoints of degree $2$.
+
+In history $B$, each new vertex $k \ge 3$ attaches once to $k - 1$ and once to $k - 2$. Arrival $3$ attaches to the doubled seed edge $\{1, 2\}$, creating $2$ multiplicity triangles; every later arrival $k \ge 4$ attaches to the single edge $\{k - 2, k - 1\}$, adding $1$ triangle, so $T_k^B = 2 + (k - 3) = k - 1$. By induction on $k \ge 3$, the degree multiset of $B$ consists of $k - 3$ vertices of degree $4$, two vertices of degree $3$, and one vertex of degree $2$. Comparing the two histograms yields
+\[
+\TV(\nu_k^A, \nu_k^B) = \frac{1}{2}\left(\frac{1}{k} + \frac{2}{k} + \frac{1}{k}\right) = \frac{2}{k},
+\]
+and their distances to $\delta_4$ are $2/k$ and $3/k$, respectively, giving uniform convergence on $[\varepsilon, 1]$. Scaling by $k/n$ yields $\|\rho_n^A(t) - \rho_n^B(t)\|_1 \le 4/n$ and uniform $\ell^1$ convergence of both paths to $t\delta_4$ on $[0, 1]$ (within error $5/n$ and $7/n$ for $\lfloor nt \rfloor \ge 2$, and $2/n$ below). Every finite prefix of $A$ and $B$ has positive probability in the sequential model.
+\end{proof}
+
+\begin{corollary}[Continuity barrier]\label{cor:barrier}
+No deterministic functional of the limiting empirical degree trajectory alone recovers the limiting linear triangle density across all admissible histories, even within maximum degree $4$; in particular, $T_n/n$ is not a continuous functional of $\rho_n$ in the uniform $\ell^1$ topology.
+\end{corollary}
+
+\begin{remark}
+Proposition~\ref{prop:obstruction} rules out a direct deterministic contraction from empirical degree paths (such as those in~\cite{CS13}) to triangle density. Because bounded-degree paths may be exponentially rarer than competing rare-event mechanisms, a full unrestricted LDP must retain age-dependent adjacency structure or establish exponential equivalence excluding such histories.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/structures.pdf}
+\caption{Three admissible $m = 2$ graph families (thick edges have multiplicity $2$). Left: the unique unrestricted maximizer of Theorem~\ref{thm:maximum}. Center and right: the bounded-degree histories $A$ ($T_k^A = 0$) and $B$ ($T_k^B = k - 1$) of Proposition~\ref{prop:obstruction}, sharing the same limiting degree trajectory.}
+\label{fig:structures}
+\end{figure}
+
+\section{Computational checks and open directions}\label{sec:verify}
+
+The archived script \texttt{verify.py} (fixed seed $1780400$, single-threaded numerical execution) reproduces Figures~\ref{fig:rate} and~\ref{fig:structures} and checks all exact formulas and small-graph identities:
+\begin{enumerate}
+\item Exhaustive enumeration of all unordered attachment histories through $(m, n) = (2, 6)$, $(3, 5)$, and $(4, 5)$, matching the triple-product formula~\eqref{eq:triangle} against arrival increments~\eqref{eq:increment} and verifying Theorems~\ref{thm:support},~\ref{thm:maximum}, and~\ref{thm:stability}.
+\item Exact rational evaluation of sequential transition probabilities across positive and negative offsets $\delta$, verifying unit total mass, the confinement product~\eqref{eq:confine}, the conditional Beta mixture of Theorem~\ref{thm:urn}, and the Gamma product~\eqref{eq:maxgamma}.
+\item Exact type-distribution normalization~\eqref{eq:type} compared against independent Beta quadrature, large-$N$ checks of the zero-triangle asymptotic~\eqref{eq:zero}, entropy-grid verification of~\eqref{eq:J2}--\eqref{eq:optimizer}, and direct verification of Proposition~\ref{prop:obstruction}.
+\end{enumerate}
+
+The unrestricted triangle LDP sought in~\cite[Open Question~8.7]{DT26} remains open: identifying its scaling around~\eqref{eq:knownscale}, matching upper and lower bounds, and comparing hub confinement against competing rare-event structures require keeping both early-vertex randomness and age-dependent adjacency information.
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the preferential-attachment triangle framework and Open Question~8.7 of P.~S.~Dey and G.~Terlov~\cite{DT26}, the subgraph expectation theory of A.~Garavaglia and C.~Stegehuis~\cite{GS19}, and the empirical degree-path large-deviation framework of J.~Choi and S.~Sethuraman~\cite{CS13}. While the expected triangle orders~\eqref{eq:knownscale}, central/non-Gaussian limit theorems~\cite{DT26}, and degree-profile LDPs~\cite{CS13} are prior work, the sharp deterministic triangle support and $m = 2$ maximizer/stability characterization (Theorems~\ref{thm:support}--\ref{thm:stability}), the exact restricted hub-confinement LDP and closed-form $m = 2$ phase diagram with zero-rate plateau (Theorems~\ref{thm:urn},~\ref{thm:ldp}, and~\ref{thm:explicit}), and the bounded-degree contraction obstruction (Proposition~\ref{prop:obstruction}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including OpenAI Codex, Anthropic Claude, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/preferential-attachment-triangle-large-deviations}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{GS19,DT26,CS13}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (such as the bounded-degree contraction barrier histories $A$ and $B$, boundary types $s \in \{0, mN\}$, and near-maximum doubled-birth stability checks), exact rational and quadrature verification scripts (\texttt{verify.py}), and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled mathematical auditing, exposition rewriting, notation checks, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate claims (such as extrapolating the restricted LDP to an unrestricted upper bound or claiming a deterministic contraction from degree trajectories) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (including~\cite{GS19,DT26,CS13}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed the standalone Python verification script (\texttt{verify.py}) combining exact rational arithmetic, exhaustive history enumeration, quadrature, and seeded numerical checks (floating-point tolerance $10^{-12}$) passing 42673 assertions across 6125 cases of exhaustive multigraph enumeration ($(m, n) = (2, 6)$, $(3, 5)$, $(4, 5)$), 5 exact rational offset cases, and 30000 runs ($N = 2000$, $a = 2$) of conditional simulation, re-deriving load-bearing constants from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, simulations, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open problems remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{GS19}
+A.~Garavaglia and C.~Stegehuis,
+\emph{Subgraphs in preferential attachment models},
+Adv. in Appl. Probab. \textbf{51} (2019), no.~3, 898--926,
+\href{https://doi.org/10.1017/apr.2019.36}{doi:10.1017/apr.2019.36}, arXiv:1806.10406.
+
+\bibitem{DT26}
+P.~S.~Dey and G.~Terlov,
+\emph{Limiting distributions of triangle counts in linear preferential attachment models},
+arXiv:2605.28776v1, 2026.
+
+\bibitem{CS13}
+J.~Choi and S.~Sethuraman,
+\emph{Large deviations for the degree structure in preferential attachment schemes},
+Ann. Probab. \textbf{23} (2013), no.~2, 722--763,
+\href{https://doi.org/10.1214/12-AAP854}{doi:10.1214/12-AAP854}, arXiv:1105.6047.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
