@@ -1,6 +1,6 @@
 # Exact restricted large deviations and extremal structure for preferential-attachment triangle counts
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 This repository contains the LaTeX manuscript, vector figures, and standalone Python verification script (`verify.py`) establishing exact restricted large deviations, sharp extremal support, and a degree-contraction obstruction for triangle counts in sequential affine preferential attachment ($m \ge 2$, $\delta > -m$):
