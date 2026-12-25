@@ -1,5 +1,7 @@
 # Exact restricted large deviations and extremal structure for preferential-attachment triangle counts
 
+Zenodo: [doi:10.5281/zenodo.24731091](https://doi.org/10.5281/zenodo.24731091) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
