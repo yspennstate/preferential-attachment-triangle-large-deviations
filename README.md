@@ -11,6 +11,6 @@ This repository contains the LaTeX manuscript, vector figures, and standalone Py
 3. **Degree-contraction barrier:** Explicit maximum-degree-$4$ histories with identical limiting empirical degree paths yet linear triangle densities $0$ and $1$.
 
 ## Contents
-- `main.tex` / `main.pdf` — self-contained manuscript.
+- `main.tex` / [`main.pdf`](main.pdf) — self-contained manuscript.
 - `figures/restricted_ldp.pdf`, `figures/structures.pdf` — vector figures.
 - `verify.py` — standalone reproducible verification script (`python verify.py`, seed `1780400`, `rc=0`).
